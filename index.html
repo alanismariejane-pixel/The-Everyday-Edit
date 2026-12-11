@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9ddf0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Everyday Edit">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>The Everyday Edit</title>
+<style>
+:root{--lav:#e9ddf0;--sage:#b9c9b0;--pink:#f3dde3;--lightpink:#f7e9ed;--cream:#f7f2ea;--mauve:#85758c;--deep:#879b80;--ink:#514956;--muted:#887f89;--line:#ece5ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#faf8fa;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:14px 14px 24px}
+.hero{background:linear-gradient(125deg,var(--lav),var(--pink) 65%,var(--cream));border-radius:23px;padding:21px;color:#594f5e;box-shadow:0 4px 18px #8b738b12}
+.brandline{font-size:10px;letter-spacing:1.7px;font-weight:800;opacity:.7}.hero h1{font-size:27px;line-height:1.1;margin:7px 0}.hero p{margin:0;font-size:13px;opacity:.8}.flower{font-size:38px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#ffffff9c;padding:10px;border-radius:13px}.stat small{display:block;font-size:10px;opacity:.7}.stat b{display:block;font-size:13px;margin-top:3px}
+.nav{display:flex;overflow:auto;gap:7px;padding:14px 0 12px;scrollbar-width:none}.nav button{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 13px;background:white;color:var(--ink);font-size:12px}.nav button.active{background:var(--mauve);color:white;border-color:var(--mauve)}
+.page{display:none}.page.active{display:block}.eyebrow{text-transform:uppercase;letter-spacing:1.2px;font-size:10px;color:var(--muted);font-weight:800}.heading{font-size:22px;font-weight:800;margin:3px 0 2px}.sub{font-size:12px;color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #604a6010}.card h3{font-size:15px;margin:0 0 9px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.soft{border-radius:14px;padding:13px}.lav{background:var(--lav)}.pink{background:var(--pink)}.sage{background:#e7eee3}.cream{background:var(--cream)}
+.task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.task:last-child{border:0}.task input{width:18px;height:18px;accent-color:var(--mauve);margin:0;flex-shrink:0}.task.done span{text-decoration:line-through;opacity:.5}
+.btn{border:0;border-radius:11px;background:var(--mauve);color:white;font-size:12px;font-weight:700;padding:10px 13px}.btn.secondary{background:#f2edf3;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:#f8e9eb;color:#885c69}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:13px}label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin:8px 0 4px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{font-size:25px;font-weight:850;letter-spacing:-.7px}.pill{display:inline-block;background:#e7eee3;color:#52664d;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800}.bar{height:8px;border-radius:99px;background:#eee9ef;overflow:hidden}.bar span{display:block;height:100%;background:var(--deep);border-radius:99px}.meal{border:1px solid var(--line);border-radius:13px;padding:11px}.meal strong{display:block;font-size:13px;margin:4px 0}.meal small{font-size:11px;color:var(--muted)}.meal input{margin-top:8px}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:18px 0}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;z-index:5}.bottomnav button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:6px 9px;border-radius:10px}.bottomnav button.active{background:var(--lav);color:var(--ink);font-weight:800}
+.note{font-size:11px;color:var(--muted);line-height:1.5}.tx{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.tx:last-child{border:0}
+@media(min-width:620px){.app{padding:24px}.bottomnav{display:none}.nav{flex-wrap:wrap}.hero{padding:26px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+ <div class="row"><div><div class="brandline">YOUR HOME • YOUR RHYTHM</div><h1>The Everyday Edit</h1><p>A little more organized. A little less overwhelmed.</p></div><div class="flower">🌷</div></div>
+ <div class="stats"><div class="stat"><small>WORKDAYS</small><b>Sat–Wed · 6–2:30</b></div><div class="stat"><small>WEEKLY RESET</small><b>Thursday</b></div><div class="stat"><small>PREP DAY</small><b>Friday</b></div></div>
+</header>
+<nav class="nav" aria-label="Sections">
+<button class="active" data-page="day">☀️ My Day</button><button data-page="home">🏡 My Home</button><button data-page="dinner">🍽️ Dinner</button><button data-page="family">♡ Family</button><button data-page="budget">💗 My Budget</button><button data-page="me">🌿 Just Me</button>
+</nav>
+<main>
+<section class="page active" id="day"><div class="eyebrow">A fresh start</div><div class="heading">Today's little plan</div><p class="sub">You don't have to do everything today.</p>
+<div class="card"><div class="row"><h3>Top 3 priorities</h3><span class="pill">Mom mode</span></div><div id="topTasks"></div><div class="soft pink" style="margin-top:12px"><b>Gentle reminder 💗</b><div class="note" style="color:#765967">Feed yourself and baby, choose one necessary home task, and make dinner easy. Everything else is a bonus.</div></div></div>
+<div class="two"><div class="soft lav"><div class="eyebrow">Dinner tonight</div><b id="todayMeal">Chicken Alfredo</b><div class="note">Ingredients prepped ahead</div></div><div class="soft sage"><div class="eyebrow">Home focus</div><b>15-minute reset</b><div class="note">Kitchen and living room</div></div></div>
+<div class="card"><h3>Your weekly rhythm</h3><div class="two"><div class="soft cream"><b>Thursday</b><div class="note">Reset, plan meals, list groceries</div></div><div class="soft pink"><b>Friday</b><div class="note">Shop, portion, prep and rest</div></div></div><p class="note">Saturday–Wednesday: work, short home reset, cook your prepped dinner, and prepare for tomorrow.</p></div>
+</section>
+<section class="page" id="home"><div class="eyebrow">A home that feels good</div><div class="heading">My Home</div><p class="sub">Two bedrooms · 2.5 bathrooms · two floors</p>
+<div class="two"><div class="soft lav"><b>Upstairs</b><div class="note">2 bedrooms · 2 baths · laundry</div></div><div class="soft sage"><b>Downstairs</b><div class="note">Kitchen · living · dining · half bath</div></div></div>
+<div class="card"><div class="row"><h3>Thursday weekly reset</h3><span class="pill">Main reset</span></div><div id="resetTasks"></div></div>
+<div class="card"><h3>Friday shopping & prep</h3><div id="fridayTasks"></div></div>
+<div class="card"><h3>Daily quick tidy</h3><div id="dailyHome"></div></div>
+</section>
+<section class="page" id="dinner"><div class="eyebrow">Plan it • prep it • cook it</div><div class="heading">Dinner made easier</div><p class="sub">Get ingredients ready on Friday, then cook after work.</p>
+<div class="soft pink"><div class="eyebrow">Weekly grocery target</div><div class="metric">$100–$125</div><div class="note">Aldi · family of three · chicken and ground beef favorites</div></div>
+<div class="card"><div class="row"><h3>This week's dinners</h3><button class="btn secondary" id="shuffle">Shuffle ideas</button></div><div class="two" id="mealGrid"></div><p class="note">Meal ideas are editable. Adjust the days and dishes to match your actual week.</p></div>
+<div class="card"><h3>Friday prep checklist</h3><div id="prepTasks"></div><p class="note">Food safety: raw poultry and ground meat generally keep 1–2 days in a refrigerator at 40°F / 4°C or below. Freeze later-week portions promptly and thaw safely in the refrigerator.</p></div>
+<div class="card"><div class="row"><h3>Aldi grocery list</h3><button class="btn" id="addGrocery">+ Add item</button></div><div id="groceryList"></div></div>
+</section>
+<section class="page" id="family"><div class="eyebrow">The people who make it home</div><div class="heading">Family & reminders</div>
+<div class="two"><div class="soft pink"><b>🧸 Baby essentials</b><div class="note">Diapers, wipes, supplies</div></div><div class="soft lav"><b>📅 Family calendar</b><div class="note">Appointments and events</div></div></div>
+<div class="card"><div class="row"><h3>Family reminders</h3><button class="btn secondary" id="addReminder">+ Add</button></div><div id="familyTasks"></div></div>
+<div class="card"><h3>Household inventory</h3><div id="inventoryTasks"></div></div>
+</section>
+<section class="page" id="budget"><div class="eyebrow">Know where your money goes</div><div class="heading">My Household Budget</div><p class="sub">Full household budget · manual entry · private to this browser</p>
+<div class="card lav"><div class="eyebrow">Monthly snapshot</div><div class="two" style="margin-top:10px"><div><div class="note">Income</div><div class="metric" id="incomeTotal">$0</div></div><div><div class="note">Expenses</div><div class="metric" id="expenseTotal">$0</div></div><div><div class="note">Remaining</div><div class="metric" id="remainingTotal">$0</div></div><div><div class="note">Savings</div><div class="metric" id="savingsTotal">$0</div></div></div></div>
+<div class="card"><h3>Add a transaction</h3><form id="txForm"><div class="formgrid"><div><label>Description</label><input id="txName" type="text" placeholder="Electric bill" required></div><div><label>Amount ($)</label><input id="txAmount" type="number" min=".01" step=".01" placeholder="0.00" required></div><div><label>Type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option><option value="savings">Savings contribution</option></select></div><div><label>Category</label><select id="txCategory"><option>Housing</option><option>Utilities</option><option>Groceries</option><option>Transportation</option><option>Baby & family</option><option>Subscriptions</option><option>Personal</option><option>Debt payments</option><option>Savings</option><option>Other</option></select></div></div><button class="btn" style="width:100%;margin-top:12px">Save transaction</button></form></div>
+<div class="card"><h3>Monthly category limits</h3><div id="budgetCategories"></div></div>
+<div class="card"><div class="row"><h3>Transactions</h3><button class="btn secondary" id="clearTx">Clear all</button></div><div id="transactions"><p class="note">No transactions yet.</p></div></div>
+</section>
+<section class="page" id="me"><div class="eyebrow">A little care for you, too</div><div class="heading">Just Me 🌿</div><p class="sub">Small steps still count. No guilt, no perfection.</p>
+<div class="card pink"><div class="row"><h3>Daily self-care</h3><span class="pill" id="dailyProgress">0 / 6</span></div><div id="dailyCare"></div></div>
+<div class="card lav"><div class="row"><h3>Weekly self-care</h3><span class="pill" id="weeklyProgress">0 / 6</span></div><div id="weeklyCare"></div></div>
+<div class="card"><h3>How am I feeling?</h3><select id="mood"><option value="">Choose a mood</option><option>Good</option><option>Okay</option><option>Tired</option><option>Overwhelmed</option><option>Grateful</option></select><div class="row" style="margin-top:14px"><b style="font-size:13px">Water check-in</b><div><button class="btn secondary" id="waterMinus">−</button> <b id="waterCount">0 / 8</b> <button class="btn secondary" id="waterPlus">+</button></div></div></div>
+<div class="soft sage"><b>Your reminder</b><p class="note">You are allowed to have a slower day. Your worth is not measured by your to-do list. 💗</p></div>
+</section>
+<div class="card"><div class="row"><div><b style="font-size:13px">Your data, your choice</b><p class="note">Export a backup or restore one on this phone. Your information stays in this browser unless you export it.</p></div><div style="font-size:25px">🔐</div></div><div class="row"><button class="btn secondary" id="exportData">Export backup</button><label class="btn secondary" style="margin:0;cursor:pointer">Import backup<input id="importData" type="file" accept="application/json" hidden></label></div></div>
+</main><div class="footer">The Everyday Edit · A softer way to organize everyday life 🌷</div>
+</div>
+<nav class="bottomnav" aria-label="Quick navigation"><button class="active" data-page="day">☀️<br>Day</button><button data-page="home">🏡<br>Home</button><button data-page="dinner">🍽️<br>Dinner</button><button data-page="budget">💗<br>Budget</button><button data-page="me">🌿<br>Me</button></nav>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), KEY='everyday-edit-v1';
+const defaults={
+ checks:{}, groceries:[{name:'Onions',category:'Produce'},{name:'Bell peppers',category:'Produce'},{name:'Carrots or spinach for sauces',category:'Produce'},{name:'Chicken',category:'Meat'},{name:'Ground beef',category:'Meat'},{name:'Milk and cheese',category:'Dairy'},{name:'Pasta, rice, beans and tortillas',category:'Pantry'}],
+ meals:[['Saturday','Chicken Alfredo','Blended veggie sauce · 25 min','Fridge'],['Sunday','Ground beef taco bowls','Rice, beans and toppings · 20 min','Fridge'],['Monday','Slow cooker salsa chicken','Serve with rice · easy prep','Freezer'],['Tuesday','Cheesy beef pasta','Hidden veggie tomato sauce · 25 min','Freezer'],['Wednesday','Chicken quesadillas','Use prepped chicken · 15 min','Freezer'],['Thursday / Friday','Leftovers & flexible night','Keep reset days simple','Flexible']],
+ tx:[],limits:{},reminders:['Check diaper and wipes supply','Review upcoming appointments','Restock baby essentials','Check family calendar for next week'],water:0,mood:''
+};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.checks=data.checks||{};data.groceries=data.groceries||defaults.groceries;data.meals=data.meals||defaults.meals;data.tx=data.tx||[];data.limits=data.limits||{};data.reminders=data.reminders||defaults.reminders}catch(e){data=structuredClone(defaults)}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Your phone storage may be full. Please export a backup and free up space.')}};
+const money=n=>Number(n||0).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function checklist(id,items,key){$(id).innerHTML=items.map((item,i)=>{let k=key+'-'+i,checked=!!data.checks[k];return `<label class="task ${checked?'done':''}"><input type="checkbox" data-check="${esc(k)}" ${checked?'checked':''}><span>${esc(item)}</span></label>`}).join('');}
+function bindChecks(){document.querySelectorAll('[data-check]').forEach(el=>el.addEventListener('change',()=>{data.checks[el.dataset.check]=el.checked;persist();el.parentElement.classList.toggle('done',el.checked);updateProgress()}))}
+const daily=['Brush teeth in the morning','Brush teeth before bed','Wash my face','Complete my skincare routine','Apply moisturizer','Take a few minutes to get ready'];
+const weekly=['Wash my hair','Deep condition or hair treatment','Body care (if desired)','Fresh sheets and a relaxing shower','Trim or care for nails','A little extra skincare or self-care time'];
+function updateProgress(){let d=daily.filter((_,i)=>data.checks['daily-'+i]).length,w=weekly.filter((_,i)=>data.checks['weekly-'+i]).length;$('dailyProgress').textContent=d+' / '+daily.length;$('weeklyProgress').textContent=w+' / '+weekly.length}
+function render(){
+ checklist('topTasks',['Take care of myself and baby','Complete one important home task','Get dinner ready'],'top');
+ checklist('resetTasks',['Clean upstairs bathrooms','Change bedding and tidy bedrooms','Wash, fold and put away laundry','Clean kitchen and wipe appliances','Clean downstairs half bath','Vacuum and mop main floors','Plan meals and check household supplies'],'reset');
+ checklist('fridayTasks',['Shop for groceries','Wash and chop vegetables','Portion and season proteins','Prepare sauces and marinades','Label containers with meal and date','Freeze later-week portions promptly'],'friday');
+ checklist('dailyHome',['Clear kitchen counters','Tidy living room and toys','Reset dining table','Put laundry in its place'],'home');
+ checklist('prepTasks',['Wash and chop vegetables','Portion and season chicken','Portion ground beef','Prepare sauces and marinades','Label containers with meal and date','Freeze later-week raw meat portions'],'prep');
+ checklist('inventoryTasks',['Diapers','Wipes','Laundry detergent','Cleaning supplies'],'inventory');
+ checklist('dailyCare',daily,'daily');checklist('weeklyCare',weekly,'weekly');
+ $('familyTasks').innerHTML=data.reminders.map((x,i)=>`<label class="task ${data.checks['rem-'+i]?'done':''}"><input type="checkbox" data-check="rem-${i}" ${data.checks['rem-'+i]?'checked':''}><span>${esc(x)}</span></label>`).join('');
+ $('mealGrid').innerHTML=data.meals.map((m,i)=>`<div class="meal"><div class="eyebrow">${esc(m[0])}</div><strong>${esc(m[1])}</strong><small>${esc(m[2])}</small><div><span class="pill">${esc(m[3])}</span></div></div>`).join('');
+ $('groceryList').innerHTML=['Produce','Meat','Dairy','Pantry','Frozen','Household','Other'].map(cat=>{let rows=data.groceries.map((g,i)=>({...g,i})).filter(g=>g.category===cat);return rows.length?`<div class="eyebrow" style="margin-top:12px">${cat}</div>`+rows.map(g=>`<label class="task ${g.done?'done':''}"><input type="checkbox" data-grocery="${g.i}" ${g.done?'checked':''}><span>${esc(g.name)}</span><button type="button" class="btn secondary" data-del-grocery="${g.i}" style="margin-left:auto;padding:4px 8px">×</button></label>`).join(''):''}).join('');
+ bindChecks();$('groceryList').querySelectorAll('[data-grocery]').forEach(el=>el.addEventListener('change',()=>{data.groceries[+el.dataset.grocery].done=el.checked;persist();render()}));$('groceryList').querySelectorAll('[data-del-grocery]').forEach(el=>el.addEventListener('click',()=>{data.groceries.splice(+el.dataset.delGrocery,1);persist();render()}));
+ renderBudget();$('waterCount').textContent=data.water+' / 8';$('mood').value=data.mood||'';updateProgress();
+}
+function renderBudget(){
+ const monthKey=new Date().toISOString().slice(0,7);
+ const monthTx=data.tx.filter(x=>String(x.date||'').startsWith(monthKey));
+ let income=monthTx.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),expense=monthTx.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0),savings=monthTx.filter(x=>x.type==='savings').reduce((s,x)=>s+x.amount,0);
+ $('incomeTotal').textContent=money(income);$('expenseTotal').textContent=money(expense);$('savingsTotal').textContent=money(savings);$('remainingTotal').textContent=money(income-expense-savings);
+ const cats=['Housing','Utilities','Groceries','Transportation','Baby & family','Subscriptions','Personal','Debt payments','Savings','Other'];
+ $('budgetCategories').innerHTML=cats.map(c=>{let spent=monthTx.filter(x=>x.type==='expense'&&x.category===c).reduce((s,x)=>s+x.amount,0),limit=data.limits[c]||'';return `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row"><b style="font-size:12px">${c}</b><small class="note">Spent ${money(spent)}</small></div><div class="row" style="margin-top:5px"><input type="number" min="0" step=".01" placeholder="Monthly limit $" data-limit="${c}" value="${limit}" style="max-width:150px"><div class="bar" style="flex:1"><span style="width:${limit?Math.min(100,spent/limit*100):0}%"></span></div></div></div>`}).join('');
+ $('budgetCategories').querySelectorAll('[data-limit]').forEach(el=>el.addEventListener('change',()=>{data.limits[el.dataset.limit]=el.value;persist();renderBudget()}));
+ $('transactions').innerHTML=data.tx.length?data.tx.slice().reverse().map((t,i)=>`<div class="tx"><div><b>${esc(t.name)}</b><div class="note">${esc(t.category)} · ${esc(t.type)} · ${esc(t.date)}</div></div><b>${t.type==='income'?'+':'−'}${money(t.amount)}</b><button class="btn secondary" data-txdel="${data.tx.length-1-i}" style="padding:4px 8px">×</button></div>`).join(''):'<p class="note">No transactions yet. Add your first one above.</p>';
+ $('transactions').querySelectorAll('[data-txdel]').forEach(b=>b.addEventListener('click',()=>{data.tx.splice(+b.dataset.txdel,1);persist();renderBudget()}));
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===b.dataset.page));window.scrollTo({top:0,behavior:'smooth'})}));
+$('txForm').addEventListener('submit',e=>{e.preventDefault();let amount=Number($('txAmount').value);if(!amount||amount<=0)return;data.tx.push({name:$('txName').value,amount,type:$('txType').value,category:$('txCategory').value,date:new Date().toISOString().slice(0,10)});persist();$('txForm').reset();renderBudget()});
+$('clearTx').addEventListener('click',()=>{if(confirm('Delete all transactions?')){data.tx=[];persist();renderBudget()}});
+$('addGrocery').addEventListener('click',()=>{let name=prompt('Add a grocery item');if(!name)return;let category=prompt('Category: Produce, Meat, Dairy, Pantry, Frozen, Household or Other','Other')||'Other';data.groceries.push({name,category});persist();render()});
+$('addReminder').addEventListener('click',()=>{let x=prompt('Add a family reminder');if(x){data.reminders.push(x);persist();render()}});
+$('shuffle').addEventListener('click',()=>{let ideas=['Chicken fajita bowls','Beef & veggie pasta','BBQ chicken wraps','Cheesy taco rice','Chicken pesto pasta','Beef quesadillas','Slow cooker salsa chicken','Baked chicken & potatoes'];data.meals=data.meals.map(m=>[m[0],ideas[Math.floor(Math.random()*ideas.length)],'Family dinner · edit as needed',m[3]]);persist();render()});
+$('waterPlus').addEventListener('click',()=>{data.water=Math.min(8,data.water+1);persist();$('waterCount').textContent=data.water+' / 8'});$('waterMinus').addEventListener('click',()=>{data.water=Math.max(0,data.water-1);persist();$('waterCount').textContent=data.water+' / 8'});
+$('mood').addEventListener('change',e=>{data.mood=e.target.value;persist()});
+$('exportData').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='everyday-edit-backup.json';a.click();URL.revokeObjectURL(url)});
+$('importData').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let imported=JSON.parse(await f.text());if(!imported||!Array.isArray(imported.tx)||!Array.isArray(imported.groceries))throw Error();if(confirm('Replace the current app data with this backup?')){data={...defaults,...imported};persist();render();alert('Backup restored.')}}catch(err){alert('That file does not look like an Everyday Edit backup.')}e.target.value=''});
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
