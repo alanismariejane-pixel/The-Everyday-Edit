@@ -1,8 +1,10 @@
 # The Everyday Edit — iPhone PWA starter
 
 ## What's included
-- `index.html`: responsive app with My Day, My Home, Dinner, Family, My Budget and Just Me.
-- Dinner now includes a weekly dinner picker, searchable meal idea library, recipe details with ingredients and step-by-step instructions, make-ahead/storage notes, and a button to add selected-meal ingredients to the grocery list.
+- `index.html`: responsive app with an all-category Overview plus My Day, My Home, Dinner, Family, My Budget and Just Me.
+- The Overview is now named **The Daily Quest**. It shows a 10-task daily challenge, a progress bar, points earned (10 per completed task), and 10 bonus points for every task completed beyond the first 10. It includes checkable priorities, household tasks, family reminders, self-care tasks, and custom tasks from the other sections.
+- My Day supports dated custom tasks with completion and remove controls. Daily checklist items reset for the new day; existing saved data is preserved on the first upgrade.
+- Dinner includes a weekly dinner picker, 22 built-in meal ideas, custom meals, recipe details with ingredients and step-by-step instructions, make-ahead/storage notes, and grocery-list integration.
 - `manifest.webmanifest`: installable web-app metadata.
 - `sw.js`: basic offline cache.
 - `icon-192.png` and `icon-512.png`: app icons.
@@ -24,5 +26,5 @@ Use the in-app **Export backup** button regularly. It downloads a JSON backup. S
 ## Important limitations of this first version
 - No bank connection, cloud sync, password protection, or automatic backup.
 - Local browser storage can be lost if website data is cleared or the device is replaced.
-- The Dinner section starts with an editable recipe library of eight chicken and ground-beef family meals. Choose a recipe for each day, open any recipe for ingredients and instructions, and add ingredients from the selected weekly menu to the grocery list. The list remains editable; ingredient quantities are shown in each recipe.
+- The Dinner section starts with an editable recipe library of 22 family meals, and supports custom recipes. Choose a recipe for each day, open any recipe for ingredients and instructions, and add ingredients from the selected weekly menu to the grocery list.
 - Offline availability begins after the app has been opened online and its files have been cached.
