@@ -68,6 +68,7 @@ input[type=text],input[type=number],input[type=date],select{width:100%;padding:1
 <div class="card"><div class="row"><h3>Thursday weekly reset</h3><span class="pill">Main reset</span></div><div id="resetTasks"></div></div>
 <div class="card"><h3>Friday shopping & prep</h3><div id="fridayTasks"></div></div>
 <div class="card"><h3>Daily quick tidy</h3><div id="dailyHome"></div></div>
+<div class="card"><div class="row"><div><h3>♡ Add a home task</h3><p class="note">Create your own chore or home reminder.</p></div><span class="pill">Your home</span></div><form id="homeTaskForm" class="custom-form"><label for="homeTaskTitle">Task name</label><input id="homeTaskTitle" maxlength="90" placeholder="e.g. Wipe fingerprints from doors" required><label for="homeTaskGroup">Add it to</label><select id="homeTaskGroup"><option value="daily">Daily quick tidy</option><option value="reset">Thursday weekly reset</option><option value="friday">Friday shopping & prep</option></select><button class="btn" type="submit" style="width:100%;margin-top:12px">+ Add home task</button></form></div>
 </section>
 <section class="page" id="dinner"><div class="eyebrow">Plan it • prep it • cook it</div><div class="heading">Dinner made easier</div><p class="sub">Get ingredients ready on Friday, then cook after work.</p>
 <div class="soft pink"><div class="eyebrow">Weekly grocery target</div><div class="metric">$100–$125</div><div class="note">Aldi · family of three · chicken and ground beef favorites</div></div>
@@ -106,8 +107,14 @@ const defaults={
  meals:[],weeklyMeals:[{day:'Saturday',recipeId:''},{day:'Sunday',recipeId:''},{day:'Monday',recipeId:''},{day:'Tuesday',recipeId:''},{day:'Wednesday',recipeId:''},{day:'Thursday',recipeId:''},{day:'Friday',recipeId:''}],
  tx:[],limits:{},reminders:['Check diaper and wipes supply','Review upcoming appointments','Restock baby essentials','Check family calendar for next week'],water:0,mood:''
 };
-let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.checks=data.checks||{};data.customTasks=Array.isArray(data.customTasks)?data.customTasks:[];data.customRecipes=Array.isArray(data.customRecipes)?data.customRecipes:[];data.groceries=data.groceries||defaults.groceries;data.meals=data.meals||defaults.meals;data.weeklyMeals=data.weeklyMeals||defaults.weeklyMeals;data.tx=data.tx||[];data.limits=data.limits||{};data.reminders=data.reminders||defaults.reminders}catch(e){data=structuredClone(defaults)}
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.checks=data.checks||{};data.customTasks=Array.isArray(data.customTasks)?data.customTasks:[];data.customRecipes=Array.isArray(data.customRecipes)?data.customRecipes:[];data.groceries=data.groceries||defaults.groceries;data.meals=data.meals||defaults.meals;data.weeklyMeals=data.weeklyMeals||defaults.weeklyMeals;data.tx=data.tx||[];data.limits=data.limits||{};data.reminders=data.reminders||defaults.reminders;data.homeTasks=Array.isArray(data.homeTasks)?data.homeTasks:null}catch(e){data=structuredClone(defaults)}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Your phone storage may be full. Please export a backup and free up space.')}};
+const homeDefaults=[
+ ...['Clear kitchen counters','Tidy living room and toys','Reset dining table','Put laundry in its place'].map((title,i)=>({id:'home-'+i,key:'home-'+i,title,group:'daily'})),
+ ...['Clean upstairs bathrooms','Change bedding and tidy bedrooms','Wash, fold and put away laundry','Clean kitchen and wipe appliances','Clean downstairs half bath','Vacuum and mop main floors','Plan meals and check household supplies'].map((title,i)=>({id:'reset-'+i,key:'reset-'+i,title,group:'reset'})),
+ ...['Shop for groceries','Wash and chop vegetables','Portion and season proteins','Prepare sauces and marinades','Label containers with meal and date','Freeze later-week portions promptly'].map((title,i)=>({id:'friday-'+i,key:'friday-'+i,title,group:'friday'}))
+];
+if(!Array.isArray(data.homeTasks)){data.homeTasks=homeDefaults;persist()}
 
 const recipes=[
 {id:'alfredo',name:'Creamy Chicken Alfredo',tags:['chicken','quick'],time:'25 min',prep:'15 min',storage:'Cooked chicken and sauce: refrigerate up to 3–4 days. Freeze cooked portions for later in the week; thaw in the refrigerator.',ingredients:[['Meat','1 lb chicken breast'],['Dairy','8 oz fettuccine'],['Dairy','1 cup milk or half-and-half'],['Dairy','½ cup grated Parmesan'],['Produce','1 cup spinach or steamed cauliflower (for blending)'],['Pantry','2 cloves garlic'],['Pantry','1 tbsp butter']],steps:['Cook pasta according to package directions. Save a little pasta water.','Season and cook chicken in a skillet until the thickest part reaches 165°F; rest and slice.','Soften garlic and spinach or cauliflower in butter. Blend with milk until smooth.','Warm the blended sauce, stir in Parmesan, then toss with pasta. Add pasta water to loosen.','Serve with sliced chicken.']},
@@ -169,12 +176,26 @@ function renderCustomTasks(){
  $('customTaskList').querySelectorAll('[data-move-task]').forEach(el=>el.addEventListener('click',()=>moveCustomTaskToTomorrow(+el.dataset.moveTask)));
  $('customTaskList').querySelectorAll('[data-delete-task]').forEach(el=>el.addEventListener('click',()=>{data.customTasks.splice(+el.dataset.deleteTask,1);persist();renderCustomTasks();renderOverview()}));
 }
+function homeTaskDueToday(task,today,dayName){
+ if(task.date)return task.date===today;
+ return task.group==='daily'||(task.group==='reset'&&dayName==='Thursday')||(task.group==='friday'&&dayName==='Friday');
+}
+function renderHomeTasks(){
+ const groups=[['reset','resetTasks'],['friday','fridayTasks'],['daily','dailyHome']];
+ const labels={reset:'Thursday weekly reset',friday:'Friday shopping & prep',daily:'Daily quick tidy'};
+ groups.forEach(([group,id])=>{
+  const list=data.homeTasks.filter(t=>t.group===group);
+  $(id).innerHTML=list.length?list.map(t=>{const done=!!data.checks[t.key];return `<div class="task ${done?'done':''}"><input type="checkbox" data-home-check="${esc(t.id)}" ${done?'checked':''}><span style="flex:1">${esc(t.title)}${t.date?`<small class="task-meta">Scheduled ${esc(t.date)}</small>`:''}</span><button type="button" class="btn secondary" data-home-edit="${esc(t.id)}" style="padding:4px 8px">Edit</button><button type="button" class="btn secondary" data-home-move="${esc(t.id)}" style="padding:4px 8px">Tomorrow</button><button type="button" class="btn secondary" data-home-delete="${esc(t.id)}" style="padding:4px 8px">Remove</button></div>`}).join(''):'<p class="note">No tasks in this list yet.</p>';
+ });
+ document.querySelectorAll('[data-home-check]').forEach(el=>el.addEventListener('change',()=>{const t=data.homeTasks.find(x=>x.id===el.dataset.homeCheck);if(t)data.checks[t.key]=el.checked;persist();renderHomeTasks();renderOverview()}));
+ document.querySelectorAll('[data-home-edit]').forEach(el=>el.addEventListener('click',()=>{const t=data.homeTasks.find(x=>x.id===el.dataset.homeEdit);if(!t)return;const next=prompt('Edit home task:',t.title);if(next===null)return;if(!next.trim()){alert('Please enter a task name.');return}t.title=next.trim();persist();renderHomeTasks();renderOverview()}));
+ document.querySelectorAll('[data-home-move]').forEach(el=>el.addEventListener('click',()=>{const t=data.homeTasks.find(x=>x.id===el.dataset.homeMove);if(!t)return;const d=new Date();d.setDate(d.getDate()+1);t.date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');data.checks[t.key]=false;persist();renderHomeTasks();renderOverview()}));
+ document.querySelectorAll('[data-home-delete]').forEach(el=>el.addEventListener('click',()=>{const t=data.homeTasks.find(x=>x.id===el.dataset.homeDelete);if(!t)return;if(!confirm('Remove this home task?'))return;data.homeTasks=data.homeTasks.filter(x=>x.id!==t.id);delete data.checks[t.key];persist();renderHomeTasks();renderOverview()}));
+}
 function render(){
  checklist('topTasks',['Take care of myself and baby','Complete one important home task','Get dinner ready'],'top');
  renderCustomTasks();
- checklist('resetTasks',['Clean upstairs bathrooms','Change bedding and tidy bedrooms','Wash, fold and put away laundry','Clean kitchen and wipe appliances','Clean downstairs half bath','Vacuum and mop main floors','Plan meals and check household supplies'],'reset');
- checklist('fridayTasks',['Shop for groceries','Wash and chop vegetables','Portion and season proteins','Prepare sauces and marinades','Label containers with meal and date','Freeze later-week portions promptly'],'friday');
- checklist('dailyHome',['Clear kitchen counters','Tidy living room and toys','Reset dining table','Put laundry in its place'],'home');
+ renderHomeTasks();
  checklist('prepTasks',['Wash and chop vegetables','Portion and season chicken','Portion ground beef','Prepare sauces and marinades','Label containers with meal and date','Freeze later-week raw meat portions'],'prep');
  checklist('inventoryTasks',['Diapers','Wipes','Laundry detergent','Cleaning supplies'],'inventory');
  checklist('dailyCare',daily,'daily');checklist('weeklyCare',weekly,'weekly');
@@ -198,10 +219,8 @@ function renderOverview(){
  $('overviewTaskSummary').textContent=custom.filter(t=>!t.done).length+' custom task(s) left today';
  const topItems=['Take care of myself and baby','Complete one important home task','Get dinner ready'];
  $('overviewTopTasks').innerHTML=topItems.map((name,i)=>{const key='top-'+i;return `<label class="task ${data.checks[key]?'done':''}"><input type="checkbox" data-overview-check="${key}" ${data.checks[key]?'checked':''}><span>${esc(name)}</span></label>`}).join('');
- const homeItems=['Clear kitchen counters','Tidy living room and toys','Reset dining table','Put laundry in its place'];
- let extra=[],extraKey=''; if(dayName==='Thursday'){extra=['Clean upstairs bathrooms','Change bedding and tidy bedrooms','Wash, fold and put away laundry','Clean kitchen and wipe appliances','Clean downstairs half bath','Vacuum and mop main floors','Plan meals and check household supplies'];extraKey='reset'} else if(dayName==='Friday'){extra=['Shop for groceries','Wash and chop vegetables','Portion and season proteins','Prepare sauces and marinades','Label containers with meal and date','Freeze later-week portions promptly'];extraKey='friday'}
- const homeList=homeItems.map((x,i)=>({name:x,key:'home-'+i})).concat(extra.map((x,i)=>({name:x,key:extraKey+'-'+i})));
- $('overviewHomeTasks').innerHTML=homeList.map(x=>`<label class="task ${data.checks[x.key]?'done':''}"><input type="checkbox" data-overview-check="${esc(x.key)}" ${data.checks[x.key]?'checked':''}><span>${esc(x.name)}</span></label>`).join('');
+ const homeList=data.homeTasks.filter(t=>homeTaskDueToday(t,today,dayName));
+ $('overviewHomeTasks').innerHTML=homeList.map(t=>`<label class="task ${data.checks[t.key]?'done':''}"><input type="checkbox" data-overview-check="${esc(t.key)}" ${data.checks[t.key]?'checked':''}><span>${esc(t.title)}</span></label>`).join('')||'<p class="note">No home tasks scheduled for today.</p>';
  $('overviewHomeSummary').textContent=homeList.filter(x=>!data.checks[x.key]).length+' home task(s) remaining';
  const slot=data.weeklyMeals.find(x=>x.day===dayName), meal=slot?recipeById(slot.recipeId):null;
  $('overviewDinner').textContent=meal?meal.name:'No dinner selected yet';$('overviewDinnerMeta').textContent=meal?`${meal.time} · Tap Dinner to view the recipe and ingredients.`:'Choose a meal for '+dayName+' in your weekly planner.';
@@ -242,6 +261,7 @@ function renderBudget(){
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 $('customTaskDate').value=localDate();
 $('customTaskForm').addEventListener('submit',e=>{e.preventDefault();const title=$('customTaskTitle').value.trim();if(!title)return;data.customTasks.push({id:'task-'+Date.now(),title,notes:$('customTaskNotes').value.trim(),date:$('customTaskDate').value||localDate(),done:false});persist();$('customTaskForm').reset();$('customTaskDate').value=localDate();renderCustomTasks();renderOverview()});
+$('homeTaskForm').addEventListener('submit',e=>{e.preventDefault();const title=$('homeTaskTitle').value.trim();if(!title)return;const group=$('homeTaskGroup').value;const id='home-custom-'+Date.now();data.homeTasks.push({id,key:id,title,group});persist();$('homeTaskForm').reset();renderHomeTasks();renderOverview();});
 $('customMealForm').addEventListener('submit',e=>{e.preventDefault();const name=$('customMealName').value.trim();if(!name)return;const ingredients=$('customMealIngredients').value.split('\n').map(x=>x.trim()).filter(Boolean).map(line=>{const m=line.match(/^([^:]{2,20}):\s*(.+)$/);const cats=['Produce','Meat','Dairy','Pantry','Frozen','Household','Other'];return m&&cats.includes(m[1].trim())?[m[1].trim(),m[2].trim()]:['Other',line]});const steps=$('customMealSteps').value.split('\n').map(x=>x.trim()).filter(Boolean);const tag=$('customMealType').value;const recipe={id:'custom-'+Date.now(),name,tags:[tag],time:$('customMealTime').value.trim()||'Time varies',prep:$('customMealPrep').value.trim()||'Not specified',storage:$('customMealStorage').value.trim()||'Add your own storage note when needed.',ingredients,steps};data.customRecipes.push(recipe);recipes.push(recipe);persist();$('customMealForm').reset();renderMealPlanner();renderRecipeLibrary();$('recipeSearch').value='';$('recipeFilter').value='all';renderRecipeLibrary();alert('Your custom meal has been saved to your meal library!');});
 $('txForm').addEventListener('submit',e=>{e.preventDefault();let amount=Number($('txAmount').value);if(!amount||amount<=0)return;data.tx.push({name:$('txName').value,amount,type:$('txType').value,category:$('txCategory').value,date:new Date().toISOString().slice(0,10)});persist();$('txForm').reset();renderBudget()});
 $('clearTx').addEventListener('click',()=>{if(confirm('Delete all transactions?')){data.tx=[];persist();renderBudget()}});

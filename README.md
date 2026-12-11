@@ -28,3 +28,8 @@ Use the in-app **Export backup** button regularly. It downloads a JSON backup. S
 - Local browser storage can be lost if website data is cleared or the device is replaced.
 - The Dinner section starts with an editable recipe library of 22 family meals, and supports custom recipes. Choose a recipe for each day, open any recipe for ingredients and instructions, and add ingredients from the selected weekly menu to the grocery list.
 - Offline availability begins after the app has been opened online and its files have been cached.
+
+## My Home task controls
+- Add custom home tasks to Daily quick tidy, Thursday weekly reset, or Friday shopping & prep.
+- Edit, remove, or move any home task to tomorrow.
+- Existing built-in home tasks and their saved completion state are preserved during the upgrade.
