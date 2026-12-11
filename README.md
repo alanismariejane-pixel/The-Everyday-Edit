@@ -33,3 +33,9 @@ Use the in-app **Export backup** button regularly. It downloads a JSON backup. S
 - Add custom home tasks to Daily quick tidy, Thursday weekly reset, or Friday shopping & prep.
 - Edit, remove, or move any home task to tomorrow.
 - Existing built-in home tasks and their saved completion state are preserved during the upgrade.
+
+
+## The Home Refresh
+- Added a room-by-room deep-clean checklist for the kitchen, living and dining room, both bedrooms, two upstairs bathrooms, downstairs half bath, and laundry area.
+- Deep-clean checkmarks and progress are saved locally in the existing app data.
+- Removed the visible Remove button from My Home task rows to reduce clutter. Existing edit and move-to-tomorrow controls remain.
