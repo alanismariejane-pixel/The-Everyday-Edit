@@ -2,6 +2,7 @@
 
 ## What's included
 - `index.html`: responsive app with My Day, My Home, Dinner, Family, My Budget and Just Me.
+- Dinner now includes a weekly dinner picker, searchable meal idea library, recipe details with ingredients and step-by-step instructions, make-ahead/storage notes, and a button to add selected-meal ingredients to the grocery list.
 - `manifest.webmanifest`: installable web-app metadata.
 - `sw.js`: basic offline cache.
 - `icon-192.png` and `icon-512.png`: app icons.
@@ -23,5 +24,5 @@ Use the in-app **Export backup** button regularly. It downloads a JSON backup. S
 ## Important limitations of this first version
 - No bank connection, cloud sync, password protection, or automatic backup.
 - Local browser storage can be lost if website data is cleared or the device is replaced.
-- Meal ideas and grocery items are starter examples; edit them to fit your real shopping plan.
+- The Dinner section starts with an editable recipe library of eight chicken and ground-beef family meals. Choose a recipe for each day, open any recipe for ingredients and instructions, and add ingredients from the selected weekly menu to the grocery list. The list remains editable; ingredient quantities are shown in each recipe.
 - Offline availability begins after the app has been opened online and its files have been cached.
